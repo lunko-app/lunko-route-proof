@@ -1,0 +1,10 @@
+[package]
+name = "lunko-bnb-payment"
+description = "Read-only BNB Smart Chain: did a payment in BNB or a token arrive. What to ask two operators, how to read each answer, and the verdict. No network code, wallet, key, signature or transfer."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true

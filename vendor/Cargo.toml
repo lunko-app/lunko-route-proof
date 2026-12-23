@@ -1,0 +1,15 @@
+# Crates of the Nym SDK that LUNKO carries as its own copies (Apache-2.0). Each changed file says what was
+# changed and why at its top, and each crate lists its changes in CHANGES-LUNKO.md. The workspace exists so
+# the copies build and are tested with the same dependencies and features the Nym path uses; it is apart
+# from the workspace at the root, whose parts take crates from crates.io only.
+[workspace]
+resolver = "2"
+members = ["harness", "lunko-nym-process"]
+
+[workspace.package]
+edition = "2021"
+publish = false
+
+[patch.crates-io]
+nym-sdk = { path = "nym-sdk-4.0.0" }
+nym-http-api-client = { path = "nym-http-api-client-4.0.0" }

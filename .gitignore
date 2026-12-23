@@ -1,0 +1,5 @@
+# The programs, and the folders the proof leaves.
+/target/
+/vendor/target/
+/proof*/
+/route-proof-*/

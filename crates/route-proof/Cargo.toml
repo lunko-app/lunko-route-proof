@@ -1,0 +1,17 @@
+[package]
+name = "route-proof"
+description = "Starts a program of Windows and writes down every way it asks the system for the network: connections, datagrams, names, files on other computers and services, of it and of everything it starts. No administrator, no driver."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+default-run = "route-proof"
+
+[dependencies]
+lunko-bnb-payment = { path = "../lunko-bnb-payment" }
+lunko-nym = { path = "../lunko-nym" }
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+lunko-sealed = { path = "../lunko-sealed" }

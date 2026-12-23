@@ -1,0 +1,14 @@
+LUNKO Route Proof
+Copyright 2026 The LUNKO Authors
+
+The LUNKO source code in this repository is distributed under the Apache
+License, Version 2.0; see the LICENSE file.
+
+vendor/nym-sdk-4.0.0 and vendor/nym-http-api-client-4.0.0 are the crates of
+those names and versions by Nym Technologies SA (https://github.com/nymtech/nym),
+licensed under the Apache License, Version 2.0, with LUNKO's changes. Each
+changed file says so at its top, and each crate lists its changes in
+CHANGES-LUNKO.md.
+
+Every other library is taken from crates.io when the programs are built. Their
+names, versions and licences are in THIRD-PARTY.md.

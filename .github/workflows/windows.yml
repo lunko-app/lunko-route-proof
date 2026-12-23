@@ -1,0 +1,38 @@
+# Does what the README says on a Windows of GitHub: tests the programs, then plays the whole proof with its one
+# command. The folder with the report, the journal and the receipts is kept with the run, for everybody to read.
+# That Windows is a server, and it runs everything as an administrator. What does not work there as it does on an
+# ordinary computer the report calls "not measured", and this run ends red: it never calls it passed.
+name: Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    name: Build, test, prove the road
+    runs-on: windows-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
+      - name: The tests, all without the network
+        run: ./prove.cmd test
+      - name: The one command of the README
+        run: ./prove.cmd --out proof
+      - name: The same report once more, from the journal
+        run: target/release/route-proof report proof
+      - name: The report on the page of this run
+        if: ${{ !cancelled() }}
+        run: Get-Content proof/ROUTING-REPORT.md | Add-Content $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: proof
+          path: proof

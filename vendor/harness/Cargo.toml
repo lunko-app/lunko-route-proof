@@ -1,0 +1,17 @@
+[package]
+name = "lunko-nym-vendor"
+description = "Builds LUNKO's copies of the Nym crates with the features the Nym path uses, and checks them."
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+nym-smolmix = "=4.0.0"
+nym-sdk = { version = "4.0.0", default-features = false, features = ["ipr"] }
+nym-http-api-client = { version = "4.0.0", default-features = false, features = ["network-defaults"] }
+# test-util: the copied crates' own tests pause and advance tokio's clock.
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "test-util"] }
+
+[dev-dependencies]
+# The source policy test reads cargo metadata.
+serde_json = "1"

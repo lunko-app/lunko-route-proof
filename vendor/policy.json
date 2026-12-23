@@ -1,0 +1,15 @@
+{
+  "v": 2,
+  "about": "What the workspace of LUNKO's Nym copies (vendor/) may take: crates from crates.io, its own members, and exactly three paths: the two copies of Nym and the channel in crates/lunko-nym. No git source, no other registry, no other path. Paths are written from the root of the tree. Checked by harness/tests/sources.rs against cargo metadata for every platform; crates/lunko-nym itself takes only serde and serde_json. A change here is reviewed like code.",
+  "registry": "registry+https://github.com/rust-lang/crates.io-index",
+  "members": {
+    "vendor/harness": "the tests of the copies and of this policy",
+    "vendor/lunko-nym-process": "the Nym path as a process of its own: the shell talks to it over its pipes"
+  },
+  "paths": {
+    "vendor/nym-sdk-4.0.0": "nym-sdk 4.0.0 from crates.io, LUNKO's copy: see its CHANGES-LUNKO.md",
+    "vendor/nym-http-api-client-4.0.0": "nym-http-api-client 4.0.0 from crates.io, LUNKO's copy: see its CHANGES-LUNKO.md",
+    "crates/lunko-nym": "the channel between the shell and the process: the same lines on both sides; it takes only serde and serde_json"
+  },
+  "copies": ["nym-sdk", "nym-http-api-client"]
+}

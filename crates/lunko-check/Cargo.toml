@@ -1,0 +1,15 @@
+[package]
+name = "lunko-check"
+description = "Did a payment arrive on BNB Smart Chain? Asks two public operators through the Nym mixnet, shows the exact text first and keeps a receipt. No wallet, no key, no signature."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+lunko-bnb-payment = { path = "../lunko-bnb-payment" }
+lunko-nym = { path = "../lunko-nym" }
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+lunko-sealed = { path = "../lunko-sealed" }
