@@ -25,6 +25,7 @@ jobs:
       - name: The tests, all without the network
         run: ./prove.cmd test
       - name: The one command of the README
+        if: ${{ !cancelled() }}
         run: ./prove.cmd --out proof
       - name: The same report once more, from the journal
         run: target/release/route-proof report proof

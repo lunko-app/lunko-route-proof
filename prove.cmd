@@ -31,4 +31,7 @@ exit /b %errorlevel%
 :test
 cargo test --release --locked --no-fail-fast --target-dir target
 if errorlevel 1 exit /b 1
+rem One test reads the list of libraries of every system, and a build for Windows alone has not taken them all.
+cargo fetch --locked --manifest-path vendor\Cargo.toml
+if errorlevel 1 exit /b 1
 cargo test --release --locked --no-fail-fast --target-dir "%road%" --manifest-path vendor\Cargo.toml -p lunko-nym-process -p lunko-nym-vendor
